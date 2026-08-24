@@ -1,0 +1,165 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import clients from '../../data/clients.json';
+---
+
+<Layout title="Client Stories & Archives — JAIVO Portfolio">
+  <div class="py-10 md:py-20 max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+    
+    <!-- Section Header -->
+    <div class="space-y-3 pb-10 md:pb-16 border-b border-[#EBE5DC]">
+      <div class="inline-flex items-center gap-3">
+        <span class="w-6 h-[1px] bg-[#2C2A29]"></span>
+        <span class="text-[10px] tracking-[0.3em] uppercase font-editorial-sans text-[#87807A]">
+          Client Archives
+        </span>
+      </div>
+      <h1 class="font-editorial-serif text-4xl sm:text-5xl md:text-6xl font-normal text-[#2C2A29] tracking-tight">
+        Stories &amp; Monographs
+      </h1>
+      <p class="text-xs sm:text-sm text-[#7A736E] max-w-xl font-light font-editorial-sans leading-relaxed">
+        A curated index of weddings, intimate elopements, and couple sessions documented across Indonesia and abroad. Hover over any story to preview.
+      </p>
+    </div>
+
+    <!-- Split 2-Column Layout (List on Left, Sticky Cover Preview on Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-12 items-start">
+      
+      <!-- ==================== KOLOM KIRI (DAFTAR NAMA KLIEN) ==================== -->
+      <div class="lg:col-span-7 space-y-1 divide-y divide-[#EBE5DC]">
+        {clients.map((client, index) => (
+          <a
+            href={`/portfolio/${client.slug}`}
+            class="client-row group block py-6 sm:py-8 transition-colors duration-300 focus:outline-none"
+            data-index={index}
+            data-cover={client.cover}
+            data-name={client.name}
+            data-tag={client.tag}
+            data-location={client.location}
+            data-year={client.year}
+            data-film={client.film || client.camera}
+          >
+            <div class="flex items-baseline justify-between gap-4">
+              
+              <!-- Client Number & Name -->
+              <div class="space-y-1">
+                <div class="flex items-center gap-3">
+                  <span class="text-[10px] tracking-[0.2em] font-editorial-sans text-[#A8A29E] group-hover:text-[#2C2A29] transition-colors">
+                    № {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="text-[10px] tracking-[0.2em] uppercase font-editorial-sans text-[#87807A]">
+                    {client.eventType}
+                  </span>
+                </div>
+
+                <h2 class="font-editorial-serif text-2xl sm:text-3xl md:text-4xl text-[#2C2A29] group-hover:translate-x-2 group-hover:text-black transition-all duration-300">
+                  {client.name}
+                </h2>
+              </div>
+
+              <!-- Location, Year & Arrow Indicator -->
+              <div class="text-right flex items-center gap-4 sm:gap-6 flex-shrink-0">
+                <div class="hidden sm:block text-right">
+                  <span class="text-xs text-[#5A5450] font-editorial-sans tracking-wide block">
+                    {client.location.split(',')[0]}
+                  </span>
+                  <span class="text-[10px] text-[#A8A29E] font-editorial-sans tracking-widest block">
+                    {client.year}
+                  </span>
+                </div>
+
+                <span class="w-8 h-8 rounded-full border border-[#EBE5DC] group-hover:border-[#2C2A29] group-hover:bg-[#2C2A29] group-hover:text-[#FDFBF7] text-[#5A5450] flex items-center justify-center text-xs transition-all duration-300">
+                  →
+                </span>
+              </div>
+
+            </div>
+
+            <!-- Mobile thumbnail only visible on smaller screens -->
+            <div class="lg:hidden mt-4 overflow-hidden rounded-xs aspect-[16/10] bg-[#F3EFE6]">
+              <img
+                src={client.cover}
+                alt={client.name}
+                class="w-full h-full object-cover filter brightness-[0.98]"
+                loading="lazy"
+              />
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- ==================== KOLOM KANAN (STICKY DYNAMIC COVER PREVIEW) ==================== -->
+      <div class="hidden lg:block lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+        
+        <!-- Preview Image Frame with Smooth Transition -->
+        <div class="relative overflow-hidden bg-[#F3EFE6] aspect-[4/5] rounded-xs border border-[#EBE5DC] shadow-sm">
+          <img
+            id="preview-img"
+            src={clients[0].cover}
+            alt={clients[0].name}
+            class="w-full h-full object-cover object-center filter contrast-[1.02] brightness-[0.98] transition-all duration-500 ease-out"
+          />
+
+          <!-- Overlay Badge -->
+          <div class="absolute bottom-0 inset-x-0 bg-[#FDFBF7]/90 backdrop-blur-xs p-4 border-t border-[#EBE5DC]/80 flex items-center justify-between">
+            <div class="space-y-0.5">
+              <span id="preview-tag" class="text-[9px] tracking-[0.25em] uppercase text-[#87807A] font-editorial-sans block">
+                {clients[0].tag}
+              </span>
+              <span id="preview-name" class="font-editorial-serif text-lg text-[#2C2A29] block">
+                {clients[0].name}
+              </span>
+            </div>
+            <span id="preview-year" class="text-[10px] tracking-widest text-[#7A736E] font-editorial-sans uppercase">
+              {clients[0].year} · {clients[0].location.split(',')[0]}
+            </span>
+          </div>
+        </div>
+
+        <p class="text-[10px] tracking-[0.2em] uppercase text-[#A8A29E] font-editorial-sans text-center">
+          Click any client monograph to view full gallery archive
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Client-side script for dynamic smooth image swap -->
+  <script>
+    const clientRows = document.querySelectorAll<HTMLElement>('.client-row');
+    const previewImg = document.getElementById('preview-img') as HTMLImageElement | null;
+    const previewTag = document.getElementById('preview-tag');
+    const previewName = document.getElementById('preview-name');
+    const previewYear = document.getElementById('preview-year');
+
+    clientRows.forEach((row) => {
+      row.addEventListener('mouseenter', () => {
+        const cover = row.getAttribute('data-cover');
+        const name = row.getAttribute('data-name');
+        const tag = row.getAttribute('data-tag');
+        const location = row.getAttribute('data-location') || '';
+        const year = row.getAttribute('data-year') || '';
+
+        if (previewImg && cover) {
+          previewImg.style.opacity = '0.4';
+          previewImg.style.transform = 'scale(0.98)';
+          
+          const imgLoader = new Image();
+          imgLoader.src = cover;
+          imgLoader.onload = () => {
+            previewImg.src = cover;
+            if (name) previewImg.alt = name;
+            previewImg.style.opacity = '1';
+            previewImg.style.transform = 'scale(1)';
+          };
+        }
+
+        if (previewTag && tag) previewTag.textContent = tag;
+        if (previewName && name) previewName.textContent = name;
+        if (previewYear) previewYear.textContent = `${year} · ${location.split(',')[0]}`;
+      });
+    });
+  </script>
+</Layout>

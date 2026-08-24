@@ -1,0 +1,249 @@
+---
+import photos from '../data/photos.json';
+---
+
+<div
+  id="lightbox-modal"
+  class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300 ease-out focus:outline-none"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Story Lightbox"
+  tabindex="-1"
+>
+  <!-- Warm Dark Charcoal Backdrop -->
+  <div
+    id="lightbox-backdrop"
+    class="absolute inset-0 bg-[#1A1817]/96 backdrop-blur-md transition-opacity duration-300"
+  ></div>
+
+  <!-- Content Container -->
+  <div class="relative z-10 w-full h-full flex flex-col justify-between p-4 md:p-8 lg:p-10 select-none">
+    
+    <!-- Top Bar: Index Counter, Tag & Close Button -->
+    <header class="flex items-center justify-between text-[#FDFBF7] pb-4 border-b border-[#FDFBF7]/10">
+      <div class="flex items-center gap-4 md:gap-6">
+        <span id="lb-counter" class="font-editorial-sans text-xs md:text-sm tracking-[0.25em] text-[#A8A29E]">
+          01 / 07
+        </span>
+        <span class="hidden md:inline-block w-3 h-[1px] bg-[#FDFBF7]/20"></span>
+        <span id="lb-tag" class="hidden md:inline-block font-editorial-sans text-xs tracking-[0.2em] uppercase text-[#D4CDC5]">
+          Lombok / Couple Session
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span class="hidden md:inline-block text-[11px] tracking-[0.2em] uppercase text-[#87807A] font-editorial-sans">
+          [ ESC to close · ← → to navigate ]
+        </span>
+        <button
+          id="lb-close-btn"
+          type="button"
+          class="p-2 text-[#D4CDC5] hover:text-[#FDFBF7] hover:bg-white/10 rounded-full transition-colors duration-200 focus:outline-none cursor-pointer"
+          aria-label="Close Lightbox"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Viewport Area: Image & Nav Chevrons -->
+    <div class="relative flex-1 flex items-center justify-center my-auto min-h-0 py-4">
+      
+      <!-- Previous Button -->
+      <button
+        id="lb-prev-btn"
+        type="button"
+        class="absolute left-0 md:left-4 z-20 p-3 md:p-4 text-[#FDFBF7]/70 hover:text-[#FDFBF7] bg-black/40 hover:bg-black/70 rounded-full backdrop-blur-sm transition-all duration-200 focus:outline-none cursor-pointer"
+        aria-label="Previous Story Plate"
+      >
+        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Image Wrapper with soft shadow -->
+      <div class="relative max-h-full max-w-full flex items-center justify-center px-4">
+        <img
+          id="lb-image"
+          src=""
+          alt=""
+          class="max-h-[66vh] md:max-h-[72vh] max-w-[90vw] md:max-w-[82vw] object-contain transition-all duration-300 ease-out shadow-2xl rounded-xs"
+        />
+      </div>
+
+      <!-- Next Button -->
+      <button
+        id="lb-next-btn"
+        type="button"
+        class="absolute right-0 md:right-4 z-20 p-3 md:p-4 text-[#FDFBF7]/70 hover:text-[#FDFBF7] bg-black/40 hover:bg-black/70 rounded-full backdrop-blur-sm transition-all duration-200 focus:outline-none cursor-pointer"
+        aria-label="Next Story Plate"
+      >
+        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom Bar: Warm Editorial Story Caption & Medium Specs -->
+    <footer class="pt-4 border-t border-[#FDFBF7]/10 text-[#FDFBF7] flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-1.5 max-w-2xl">
+        <div class="flex items-center gap-3">
+          <h3 id="lb-couple" class="font-editorial-serif text-xl md:text-2xl font-normal tracking-wide text-[#FDFBF7]">
+            Couple Name
+          </h3>
+          <span class="text-white/30 font-light">―</span>
+          <span id="lb-location" class="font-editorial-sans text-xs tracking-widest text-[#A8A29E]">
+            Location
+          </span>
+        </div>
+        <p id="lb-desc" class="text-xs md:text-sm text-[#C4BEB6] font-light leading-relaxed line-clamp-2">
+          Story description here.
+        </p>
+      </div>
+
+      <!-- Technical & Film Specs -->
+      <div class="text-left md:text-right text-[11px] tracking-[0.15em] font-editorial-sans space-y-0.5 border-t md:border-t-0 border-white/10 pt-2 md:pt-0 text-[#A8A29E]">
+        <div id="lb-camera" class="text-[#D4CDC5]">
+          Contax G2 · 45mm
+        </div>
+        <div id="lb-film" class="text-[#8E8781]">
+          Kodak Portra 400
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<script define:vars={{ photos }}>
+  const modal = document.getElementById('lightbox-modal');
+  const backdrop = document.getElementById('lightbox-backdrop');
+  const closeBtn = document.getElementById('lb-close-btn');
+  const prevBtn = document.getElementById('lb-prev-btn');
+  const nextBtn = document.getElementById('lb-next-btn');
+
+  const lbImage = document.getElementById('lb-image');
+  const lbCounter = document.getElementById('lb-counter');
+  const lbTag = document.getElementById('lb-tag');
+  const lbCouple = document.getElementById('lb-couple');
+  const lbLocation = document.getElementById('lb-location');
+  const lbDesc = document.getElementById('lb-desc');
+  const lbCamera = document.getElementById('lb-camera');
+  const lbFilm = document.getElementById('lb-film');
+
+  let currentIndex = 0;
+  let isLightboxOpen = false;
+
+  function renderStory(index) {
+    if (!photos || photos.length === 0) return;
+    
+    currentIndex = (index + photos.length) % photos.length;
+    const item = photos[currentIndex];
+
+    if (lbImage) {
+      lbImage.style.opacity = '0';
+      lbImage.style.transform = 'scale(0.97)';
+      
+      const newImg = new Image();
+      newImg.src = item.src;
+      newImg.onload = () => {
+        lbImage.src = item.src;
+        lbImage.alt = item.couple || item.title;
+        lbImage.style.opacity = '1';
+        lbImage.style.transform = 'scale(1)';
+      };
+    }
+
+    if (lbCounter) lbCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
+    if (lbTag) lbTag.textContent = item.tag || item.category || '';
+    if (lbCouple) lbCouple.textContent = item.couple || item.title || '';
+    if (lbLocation) lbLocation.textContent = item.location || '';
+    if (lbDesc) lbDesc.textContent = item.description || '';
+    if (lbCamera) lbCamera.textContent = item.camera || '';
+    if (lbFilm) lbFilm.textContent = item.film || 'Fine Art Monograph';
+  }
+
+  function openLightbox(index) {
+    renderStory(index);
+    if (!modal) return;
+    
+    modal.classList.remove('hidden');
+    void modal.offsetWidth;
+    modal.classList.remove('opacity-0');
+    modal.classList.add('opacity-100');
+    modal.focus();
+
+    document.body.style.overflow = 'hidden';
+    isLightboxOpen = true;
+  }
+
+  function closeLightbox() {
+    if (!modal) return;
+    
+    modal.classList.remove('opacity-100');
+    modal.classList.add('opacity-0');
+
+    setTimeout(() => {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      isLightboxOpen = false;
+    }, 300);
+  }
+
+  function nextStory() {
+    renderStory(currentIndex + 1);
+  }
+
+  function prevStory() {
+    renderStory(currentIndex - 1);
+  }
+
+  // Global event listener
+  window.addEventListener('open-lightbox', (e) => {
+    const detail = e.detail;
+    if (detail && typeof detail.index === 'number') {
+      openLightbox(detail.index);
+    }
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  backdrop?.addEventListener('click', closeLightbox);
+  prevBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    prevStory();
+  });
+  nextBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    nextStory();
+  });
+
+  // Keyboard controls
+  window.addEventListener('keydown', (e) => {
+    if (!isLightboxOpen) return;
+
+    if (e.key === 'Escape') {
+      closeLightbox();
+    } else if (e.key === 'ArrowRight') {
+      nextStory();
+    } else if (e.key === 'ArrowLeft') {
+      prevStory();
+    }
+  });
+
+  // Mobile swipe support
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  modal?.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  modal?.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const threshold = 50;
+    if (touchEndX < touchStartX - threshold) nextStory();
+    if (touchEndX > touchStartX + threshold) prevStory();
+  }, { passive: true });
+</script>

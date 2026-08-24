@@ -1,0 +1,333 @@
+---
+import photos from '../data/photos.json';
+
+const categories = ['All', 'Wedding Celebration', 'Couple Session', 'Destination Elopement', 'Editorial Portrait'];
+---
+
+<section id="work" class="w-full py-16 md:py-28">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+    
+    <!-- Section Header & Filter Tabs -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between pb-12 md:pb-16 border-b border-[#EBE5DC] gap-6">
+      <div class="space-y-2">
+        <span class="text-[10px] tracking-[0.3em] uppercase text-[#87807A] font-editorial-sans block">
+          Selected Monographs
+        </span>
+        <h2 class="font-editorial-serif text-3xl sm:text-4xl md:text-5xl font-normal text-[#2C2A29] tracking-tight">
+          Featured Stories
+        </h2>
+      </div>
+
+      <!-- Categories Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2 md:gap-3" id="gallery-filters" role="tablist">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-category={cat}
+            class={`gallery-filter-btn px-4 py-1.5 text-[11px] tracking-[0.2em] uppercase font-editorial-sans transition-all duration-300 rounded-full cursor-pointer ${
+              idx === 0
+                ? 'bg-[#2C2A29] text-[#FDFBF7]'
+                : 'bg-transparent text-[#7A736E] hover:text-[#2C2A29] hover:bg-[#F3EFE6]'
+            }`}
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Magazine / Storytelling Rhythm Layout (Alternating 1-Column and 2-Column Spreads) -->
+    <div id="photo-story-container" class="pt-12 md:pt-16 space-y-16 md:space-y-28">
+      
+      {/* 1. First Featured Full-Width Spread */}
+      {photos[0] && (
+        <article
+          class="gallery-item group cursor-pointer space-y-5"
+          data-index={0}
+          data-category={photos[0].category}
+        >
+          <div class="relative overflow-hidden bg-[#F3EFE6] rounded-xs aspect-[16/10] md:aspect-[16/9] shadow-xs">
+            <img
+              src={photos[0].src}
+              alt={photos[0].title}
+              loading="eager"
+              class="w-full h-full object-cover object-center filter brightness-[0.97] transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
+            />
+            <div class="absolute inset-0 bg-[#2C2A29]/0 group-hover:bg-[#2C2A29]/10 transition-colors duration-500 flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-5 py-2.5 bg-[#FDFBF7]/90 backdrop-blur-xs text-[10px] tracking-[0.25em] uppercase font-editorial-sans text-[#2C2A29] shadow-xs transform translate-y-2 group-hover:translate-y-0 duration-300">
+                View Story Plate [ 01 ]
+              </span>
+            </div>
+          </div>
+
+          <!-- Story Details -->
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pt-2 border-b border-[#EBE5DC]/80 pb-4">
+            <div class="space-y-1">
+              <span class="text-[10px] tracking-[0.25em] uppercase text-[#87807A] font-editorial-sans block">
+                {photos[0].tag}
+              </span>
+              <h3 class="font-editorial-serif text-2xl sm:text-3xl text-[#2C2A29] group-hover:text-black transition-colors">
+                {photos[0].couple} — <span class="italic font-light text-[#5A5450]">{photos[0].title}</span>
+              </h3>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="text-xs tracking-widest text-[#7A736E] font-editorial-sans block">
+                {photos[0].location}
+              </span>
+              <span class="text-[10px] tracking-wider text-[#A8A29E] font-mono block">
+                {photos[0].film || photos[0].camera}
+              </span>
+            </div>
+          </div>
+        </article>
+      )}
+
+      {/* 2. 2-Column Paired Spread (Items 2 & 3) */}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 lg:gap-20 items-start">
+        {photos.slice(1, 3).map((photo, sliceIdx) => {
+          const actualIndex = sliceIdx + 1;
+          const isStaggered = sliceIdx === 1 ? 'md:mt-12 lg:mt-16' : '';
+
+          return (
+            <article
+              class={`gallery-item group cursor-pointer space-y-4 ${isStaggered}`}
+              data-index={actualIndex}
+              data-category={photo.category}
+            >
+              <div class="relative overflow-hidden bg-[#F3EFE6] rounded-xs aspect-[4/5] shadow-xs">
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center filter brightness-[0.98] transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+                />
+                <div class="absolute inset-0 bg-[#2C2A29]/0 group-hover:bg-[#2C2A29]/10 transition-colors duration-500 flex items-center justify-center">
+                  <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-4 py-2 bg-[#FDFBF7]/90 backdrop-blur-xs text-[10px] tracking-[0.25em] uppercase font-editorial-sans text-[#2C2A29] shadow-xs">
+                    View Story [ {String(actualIndex + 1).padStart(2, '0')} ]
+                  </span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-1 border-b border-[#EBE5DC]/80 pb-3">
+                <span class="text-[10px] tracking-[0.25em] uppercase text-[#87807A] font-editorial-sans block">
+                  {photo.tag}
+                </span>
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="font-editorial-serif text-xl sm:text-2xl text-[#2C2A29] group-hover:text-black transition-colors">
+                    {photo.couple}
+                  </h3>
+                  <span class="text-[11px] text-[#7A736E] font-editorial-sans tracking-wide">
+                    {photo.year}
+                  </span>
+                </div>
+                <p class="text-xs text-[#6B6560] font-light leading-relaxed line-clamp-2">
+                  {photo.description}
+                </p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* 3. Second Featured Full-Width Spread (Item 4) */}
+      {photos[3] && (
+        <article
+          class="gallery-item group cursor-pointer space-y-5 pt-6"
+          data-index={3}
+          data-category={photos[3].category}
+        >
+          <div class="relative overflow-hidden bg-[#F3EFE6] rounded-xs aspect-[16/9] shadow-xs">
+            <img
+              src={photos[3].src}
+              alt={photos[3].title}
+              loading="lazy"
+              class="w-full h-full object-cover object-center filter brightness-[0.97] transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
+            />
+            <div class="absolute inset-0 bg-[#2C2A29]/0 group-hover:bg-[#2C2A29]/10 transition-colors duration-500 flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-5 py-2.5 bg-[#FDFBF7]/90 backdrop-blur-xs text-[10px] tracking-[0.25em] uppercase font-editorial-sans text-[#2C2A29] shadow-xs">
+                View Story Plate [ 04 ]
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pt-2 border-b border-[#EBE5DC]/80 pb-4">
+            <div class="space-y-1">
+              <span class="text-[10px] tracking-[0.25em] uppercase text-[#87807A] font-editorial-sans block">
+                {photos[3].tag}
+              </span>
+              <h3 class="font-editorial-serif text-2xl sm:text-3xl text-[#2C2A29]">
+                {photos[3].couple} — <span class="italic font-light text-[#5A5450]">{photos[3].title}</span>
+              </h3>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="text-xs tracking-widest text-[#7A736E] font-editorial-sans block">
+                {photos[3].location}
+              </span>
+              <span class="text-[10px] tracking-wider text-[#A8A29E] font-mono block">
+                {photos[3].film || photos[3].camera}
+              </span>
+            </div>
+          </div>
+        </article>
+      )}
+
+      {/* 4. 2-Column Paired Spread (Items 5 & 6) */}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 lg:gap-20 items-start">
+        {photos.slice(4, 6).map((photo, sliceIdx) => {
+          const actualIndex = sliceIdx + 4;
+          const isStaggered = sliceIdx === 1 ? 'md:mt-12' : '';
+
+          return (
+            <article
+              class={`gallery-item group cursor-pointer space-y-4 ${isStaggered}`}
+              data-index={actualIndex}
+              data-category={photo.category}
+            >
+              <div class="relative overflow-hidden bg-[#F3EFE6] rounded-xs aspect-[4/5] shadow-xs">
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center filter brightness-[0.98] transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+                />
+                <div class="absolute inset-0 bg-[#2C2A29]/0 group-hover:bg-[#2C2A29]/10 transition-colors duration-500 flex items-center justify-center">
+                  <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-4 py-2 bg-[#FDFBF7]/90 backdrop-blur-xs text-[10px] tracking-[0.25em] uppercase font-editorial-sans text-[#2C2A29]">
+                    View Story [ {String(actualIndex + 1).padStart(2, '0')} ]
+                  </span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-1 border-b border-[#EBE5DC]/80 pb-3">
+                <span class="text-[10px] tracking-[0.25em] uppercase text-[#87807A] font-editorial-sans block">
+                  {photo.tag}
+                </span>
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="font-editorial-serif text-xl sm:text-2xl text-[#2C2A29]">
+                    {photo.couple}
+                  </h3>
+                  <span class="text-[11px] text-[#7A736E] font-editorial-sans tracking-wide">
+                    {photo.year}
+                  </span>
+                </div>
+                <p class="text-xs text-[#6B6560] font-light leading-relaxed line-clamp-2">
+                  {photo.description}
+                </p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* 5. Closing Monograph Spread (Item 7) */}
+      {photos[6] && (
+        <article
+          class="gallery-item group cursor-pointer space-y-5 pt-6"
+          data-index={6}
+          data-category={photos[6].category}
+        >
+          <div class="relative overflow-hidden bg-[#F3EFE6] rounded-xs aspect-[16/10] shadow-xs">
+            <img
+              src={photos[6].src}
+              alt={photos[6].title}
+              loading="lazy"
+              class="w-full h-full object-cover object-center filter brightness-[0.97] transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
+            />
+            <div class="absolute inset-0 bg-[#2C2A29]/0 group-hover:bg-[#2C2A29]/10 transition-colors duration-500 flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-5 py-2.5 bg-[#FDFBF7]/90 backdrop-blur-xs text-[10px] tracking-[0.25em] uppercase font-editorial-sans text-[#2C2A29]">
+                View Story Plate [ 07 ]
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pt-2 border-b border-[#EBE5DC]/80 pb-4">
+            <div class="space-y-1">
+              <span class="text-[10px] tracking-[0.25em] uppercase text-[#87807A] font-editorial-sans block">
+                {photos[6].tag}
+              </span>
+              <h3 class="font-editorial-serif text-2xl sm:text-3xl text-[#2C2A29]">
+                {photos[6].couple} — <span class="italic font-light text-[#5A5450]">{photos[6].title}</span>
+              </h3>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="text-xs tracking-widest text-[#7A736E] font-editorial-sans block">
+                {photos[6].location}
+              </span>
+            </div>
+          </div>
+        </article>
+      )}
+
+    </div>
+
+    <!-- Empty state for filters if none match -->
+    <div id="gallery-empty-state" class="hidden py-24 text-center">
+      <p class="font-editorial-serif text-2xl text-[#87807A]">
+        No stories found in this category.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Filter logic
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.gallery-filter-btn');
+  const galleryItems = document.querySelectorAll<HTMLElement>('.gallery-item');
+  const emptyState = document.getElementById('gallery-empty-state');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selectedCategory = btn.getAttribute('data-category');
+
+      // Update button styling
+      filterButtons.forEach((b) => {
+        const isSelected = b === btn;
+        b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          b.className = 'gallery-filter-btn px-4 py-1.5 text-[11px] tracking-[0.2em] uppercase font-editorial-sans transition-all duration-300 rounded-full bg-[#2C2A29] text-[#FDFBF7] cursor-pointer';
+        } else {
+          b.className = 'gallery-filter-btn px-4 py-1.5 text-[11px] tracking-[0.2em] uppercase font-editorial-sans transition-all duration-300 rounded-full bg-transparent text-[#7A736E] hover:text-[#2C2A29] hover:bg-[#F3EFE6] cursor-pointer';
+        }
+      });
+
+      // Filter stories
+      let visibleCount = 0;
+      galleryItems.forEach((item) => {
+        const itemCategory = item.getAttribute('data-category');
+        if (selectedCategory === 'All' || itemCategory === selectedCategory) {
+          item.style.display = 'block';
+          item.style.opacity = '1';
+          visibleCount++;
+        } else {
+          item.style.opacity = '0';
+          item.style.display = 'none';
+        }
+      });
+
+      if (emptyState) {
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+    });
+  });
+
+  // Lightbox trigger on click
+  galleryItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      const indexStr = item.getAttribute('data-index');
+      if (indexStr !== null) {
+        const index = parseInt(indexStr, 10);
+        window.dispatchEvent(
+          new CustomEvent('open-lightbox', {
+            detail: { index },
+          })
+        );
+      }
+    });
+  });
+</script>

@@ -1,17 +1,224 @@
 ---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Gallery from '../components/Gallery.astro';
+import Lightbox from '../components/Lightbox.astro';
 
+const journalEntries = [
+  {
+    title: 'On the Alchemy of 35mm Analog Film at Twilight',
+    date: 'Autumn Monograph · 2025',
+    readTime: '4 min read',
+    excerpt: 'Why the imperfections of chemical grain and natural light roll-off preserve the memory of a wedding day far deeper than digital perfection.',
+    image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85',
+  },
+  {
+    title: 'Unscripted Stillness: Why We Step Back',
+    date: 'Field Notes · 2025',
+    readTime: '3 min read',
+    excerpt: 'The most sacred moments occur when couples forget the camera exists. Our gentle approach to documentary wedding storytelling.',
+    image: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85',
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO & Metadata -->
+    <title>JAIVO — Wedding Stories &amp; Editorial Visual Practice</title>
+    <meta
+      name="description"
+      content="JAIVO documents authentic emotions, quiet glances, and wedding stories that stand beyond time across Indonesia and worldwide."
+    />
+    <meta name="theme-color" content="#FDFBF7" />
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+
+  <body class="bg-[#FDFBF7] text-[#2C2A29] selection:bg-[#2C2A29] selection:text-[#FDFBF7] flex flex-col min-h-screen font-editorial-sans">
+    <!-- Floating Warm Minimalist Navbar -->
+    <Navbar />
+
+    <main class="flex-1">
+      
+      <!-- ==================== HERO SECTION (FULL-WIDTH CINEMATIC BANNER) ==================== -->
+      <section class="relative w-full pt-4 md:pt-8 pb-16 md:pb-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 space-y-8 md:space-y-12">
+          
+          <!-- Editorial Intro & Warm Tagline -->
+          <div class="max-w-4xl space-y-4 md:space-y-6 pt-4 md:pt-8">
+            <div class="inline-flex items-center gap-3">
+              <span class="w-6 h-[1px] bg-[#2C2A29]"></span>
+              <span class="text-[10px] md:text-[11px] tracking-[0.3em] uppercase font-editorial-sans text-[#87807A]">
+                JAIVO Visual Practice · Monograph Vol. 09
+              </span>
+            </div>
+
+            <h1 class="font-editorial-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-[#2C2A29] leading-[1.12]">
+              Documenting real emotions, quiet glances, and stories that stand beyond time.
+            </h1>
+
+            <p class="font-editorial-sans text-xs sm:text-sm text-[#7A736E] max-w-2xl leading-relaxed tracking-wide font-light">
+              An independent photography and cinema studio rooted in documentary honesty and editorial elegance. Based in Indonesia, capturing love worldwide.
+            </p>
+          </div>
+
+          <!-- Full-Width Banner Hero Photo -->
+          <div class="relative w-full overflow-hidden bg-[#F3EFE6] rounded-xs aspect-[16/10] sm:aspect-[21/10] md:aspect-[2.4/1] shadow-xs group">
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=85"
+              alt="JAIVO Editorial Wedding Banner"
+              class="w-full h-full object-cover object-[center_35%] filter contrast-[1.02] brightness-[0.96] transition-transform duration-1000 ease-out group-hover:scale-[1.01]"
+              loading="eager"
+            />
+            
+            <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 right-4 sm:right-6 bg-[#FDFBF7]/90 backdrop-blur-xs p-4 sm:p-5 rounded-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border border-[#EBE5DC]/60">
+              <div class="space-y-0.5">
+                <span class="text-[9px] tracking-[0.25em] uppercase text-[#87807A] font-editorial-sans block">
+                  Latest Monograph Cover
+                </span>
+                <span class="font-editorial-serif text-sm sm:text-base text-[#2C2A29] block">
+                  Arya &amp; Kirana — South Coast Whispers
+                </span>
+              </div>
+              <div class="flex items-center gap-4 text-[10px] tracking-[0.2em] uppercase text-[#7A736E] font-editorial-sans">
+                <span>Lombok, 2025</span>
+                <span>·</span>
+                <span>Kodak Portra 400</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== EDITORIAL GALLERY SECTION ==================== -->
+      <Gallery />
+
+      <!-- ==================== JOURNAL SECTION (BARE ODDS VIBE) ==================== -->
+      <section id="journal" class="w-full py-20 md:py-32 bg-[#F7F3EB] border-y border-[#EBE5DC]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 space-y-12 md:space-y-16">
+          
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#DDD6CB] pb-6 gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] tracking-[0.3em] uppercase text-[#87807A] font-editorial-sans block">
+                Essays &amp; Field Notes
+              </span>
+              <h2 class="font-editorial-serif text-3xl sm:text-4xl text-[#2C2A29]">
+                The Journal
+              </h2>
+            </div>
+            <p class="text-xs tracking-[0.2em] uppercase text-[#7A736E] font-editorial-sans">
+              Thoughts on Stillness &amp; Film
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+            {journalEntries.map((post) => (
+              <article class="group cursor-pointer space-y-5 bg-[#FDFBF7] p-6 sm:p-8 border border-[#EBE5DC] rounded-xs hover:border-[#2C2A29]/40 transition-all duration-300">
+                <div class="relative overflow-hidden aspect-[16/10] bg-[#ECE6DC] rounded-xs">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    class="w-full h-full object-cover filter brightness-[0.98] transition-transform duration-700 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-[#87807A] font-editorial-sans">
+                    <span>{post.date}</span>
+                    <span>{post.readTime}</span>
+                  </div>
+
+                  <h3 class="font-editorial-serif text-xl sm:text-2xl text-[#2C2A29] group-hover:text-black transition-colors leading-snug">
+                    {post.title}
+                  </h3>
+
+                  <p class="text-xs text-[#6B6560] font-light leading-relaxed font-editorial-sans">
+                    {post.excerpt}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== CALL TO DIALOGUE SECTION ==================== -->
+      <section class="w-full py-20 md:py-28 bg-[#FDFBF7]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 text-center space-y-6">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-[#87807A] font-editorial-sans block">
+            Your Story Awaits
+          </span>
+          <h2 class="font-editorial-serif text-3xl sm:text-5xl md:text-6xl text-[#2C2A29] max-w-3xl mx-auto leading-tight">
+            Every love story deserves to be remembered with unforced grace.
+          </h2>
+          <p class="font-editorial-sans text-xs sm:text-sm text-[#7A736E] max-w-xl mx-auto leading-relaxed font-light">
+            We accept an intentional selection of weddings and editorial sessions each year. Connect with our studio to begin the conversation.
+          </p>
+          <div class="pt-4">
+            <a
+              href="/about#contact"
+              class="inline-flex items-center gap-3 px-8 py-4 bg-[#2C2A29] text-[#FDFBF7] text-xs tracking-[0.25em] uppercase font-editorial-sans hover:bg-black transition-colors duration-200"
+            >
+              <span>Inquire for 2026 / 2027</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-[#242221] text-[#A8A29E] py-12 md:py-16 border-t border-[#383533]">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pb-12 border-b border-[#383533]/80 items-baseline">
+          
+          <div class="md:col-span-6 space-y-3">
+            <span class="font-editorial-serif text-2xl md:text-3xl text-[#FDFBF7] tracking-wider block">
+              JAIVO
+            </span>
+            <p class="text-xs text-[#8E8781] leading-relaxed max-w-sm font-light">
+              Documenting real emotions, quiet glances, and stories that stand beyond time.
+            </p>
+          </div>
+
+          <div class="md:col-span-6 flex flex-wrap items-center justify-start md:justify-end gap-6 md:gap-8 text-xs tracking-[0.2em] uppercase font-editorial-sans text-[#D4CDC5]">
+            <a href="/portfolio" class="hover:text-[#FDFBF7] transition-colors">Work</a>
+            <a href="/#journal" class="hover:text-[#FDFBF7] transition-colors">Journal</a>
+            <a href="/about" class="hover:text-[#FDFBF7] transition-colors">About</a>
+            <a href="/about#contact" class="hover:text-[#FDFBF7] transition-colors">Contact</a>
+            <a href="#" class="hover:text-[#FDFBF7] transition-colors text-[#8E8781]">Back to Top ↑</a>
+          </div>
+
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] tracking-[0.22em] uppercase text-[#736C66]">
+          <div>
+            © 2026 JAIVO Visual Practice. All rights reserved.
+          </div>
+          <div class="flex items-center gap-6">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#D4CDC5] transition-colors">Instagram</a>
+            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="hover:text-[#D4CDC5] transition-colors">WhatsApp</a>
+            <a href="mailto:hello@jaivo.com" class="hover:text-[#D4CDC5] transition-colors">Email</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <Lightbox />
+  </body>
 </html>

@@ -1,0 +1,250 @@
+[
+  {
+    "slug": "arya-kirana",
+    "name": "Arya & Kirana",
+    "tag": "Lombok / Coastline Session",
+    "location": "Lombok, Indonesia",
+    "eventType": "Couple Session",
+    "year": "2025",
+    "camera": "Contax G2 · Planar 45mm",
+    "film": "Kodak Portra 400",
+    "story": "Barefoot along the soft sands of Tanjung Aan. No poses, just quiet laughter, salt air, and the slow golden glow of the sun sinking into the Indian Ocean.",
+    "cover": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85",
+    "gallery": [
+      {
+        "src": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Golden hour along the shoreline",
+        "aspectClass": "aspect-[16/10]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Quiet moments before twilight",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Walking through the coastal cliffs",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Unscripted laughter in the evening breeze",
+        "aspectClass": "aspect-[16/9]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Portrait in warm daylight",
+        "aspectClass": "aspect-[3/4]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Holding hands beneath the frangipani",
+        "aspectClass": "aspect-[4/5]"
+      }
+    ]
+  },
+  {
+    "slug": "edward-sophie",
+    "name": "Edward & Sophie",
+    "tag": "Jakarta / Intimate Wedding",
+    "location": "Jakarta, Indonesia",
+    "eventType": "Intimate Wedding",
+    "year": "2025",
+    "camera": "Leica M11 · Summicron 35mm",
+    "film": "Digital & Kodak Tri-X 400",
+    "story": "An intimate courtyard celebration enveloped in candlelight, soft acoustic melodies among close friends, and unforced vows whispered under ancient frangipani trees.",
+    "cover": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=85",
+    "gallery": [
+      {
+        "src": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Courtyard vows surrounded by candlelight",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85",
+        "caption": "First dance in the evening glow",
+        "aspectClass": "aspect-[16/10]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=85",
+        "caption": "The bride preparation in morning light",
+        "aspectClass": "aspect-[3/4]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Shared smiles with parents",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Reception tablescape and floral details",
+        "aspectClass": "aspect-[16/10]"
+      }
+    ]
+  },
+  {
+    "slug": "leo-madeleine",
+    "name": "Leo & Madeleine",
+    "tag": "Lake Como / Destination Elopement",
+    "location": "Lake Como, Italy",
+    "eventType": "Destination Elopement",
+    "year": "2024",
+    "camera": "Hasselblad 500C/M · Planar 80mm",
+    "film": "Fujifilm Pro 400H",
+    "story": "Two souls crossing the serene alpine lake by vintage wooden boat, exchanging handwritten vows in the quiet morning mist before the world woke up.",
+    "cover": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=85",
+    "gallery": [
+      {
+        "src": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Villa Balbianello lakeside terrace",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Wooden boat crossing the calm waters",
+        "aspectClass": "aspect-[16/10]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Silk dress floating in the alpine breeze",
+        "aspectClass": "aspect-[3/4]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Handwritten vows and olive branch rings",
+        "aspectClass": "aspect-[4/5]"
+      }
+    ]
+  },
+  {
+    "slug": "dian-nathan",
+    "name": "Dian & Nathan",
+    "tag": "Uluwatu / Cliffside Wedding",
+    "location": "Bali, Indonesia",
+    "eventType": "Destination Wedding",
+    "year": "2025",
+    "camera": "Leica SL2 · APO-Summicron 50mm",
+    "film": "Kodak Portra 800",
+    "story": "Standing on the rugged limestone cliffs with the ocean breeze lifting the silk veil. A moment of overwhelming serenity and unspoken promises.",
+    "cover": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1600&q=85",
+    "gallery": [
+      {
+        "src": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Cliffside ceremony overlooking the Indian Ocean",
+        "aspectClass": "aspect-[16/9]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Sunset walk along the ridge",
+        "aspectClass": "aspect-[16/10]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Exchange of rings in golden hour",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Editorial bridal portrait",
+        "aspectClass": "aspect-[3/4]"
+      }
+    ]
+  },
+  {
+    "slug": "julian-clarissa",
+    "name": "Julian & Clarissa",
+    "tag": "Paris / Editorial Monograph",
+    "location": "Paris, France",
+    "eventType": "Pre-Wedding Editorial",
+    "year": "2024",
+    "camera": "Contax 645 · Zeiss 80mm",
+    "film": "Kodak Portra 400",
+    "story": "Gentle natural daylight streaming through tall Haussmannian windows. Subtle glances, linen textures, and coffee shared in unhurried silence.",
+    "cover": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=85",
+    "gallery": [
+      {
+        "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Natural light in the morning atelier",
+        "aspectClass": "aspect-[3/4]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Walking along Palais Royal colonnades",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Flow of silk chiffon in the afternoon sun",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Quiet moments in the garden courtyard",
+        "aspectClass": "aspect-[4/5]"
+      }
+    ]
+  },
+  {
+    "slug": "rian-natasha",
+    "name": "Rian & Natasha",
+    "tag": "Bandung / Forest Wedding",
+    "location": "Bandung, Indonesia",
+    "eventType": "Forest Wedding",
+    "year": "2025",
+    "camera": "Sony FX3 & A7R V · 35mm GM",
+    "film": "Digital Cine Profile",
+    "story": "Pine trees wrapped in warm fairy lights, acoustic melodies drifting through cool mountain air, and tears of joy shared with family.",
+    "cover": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=85",
+    "gallery": [
+      {
+        "src": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Vows beneath the pine canopy",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Intimate walk through the forest trail",
+        "aspectClass": "aspect-[16/10]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Lantern-lit dinner with close friends",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Laughter during the parent speeches",
+        "aspectClass": "aspect-[3/4]"
+      }
+    ]
+  },
+  {
+    "slug": "sam-chloe",
+    "name": "Sam & Chloe",
+    "tag": "Kyoto / Intimate Elopement",
+    "location": "Kyoto, Japan",
+    "eventType": "Destination Elopement",
+    "year": "2024",
+    "camera": "Fujifilm GFX 100 II · GF 63mm",
+    "film": "Acros & Classic Chrome",
+    "story": "Raindrops tapping softly on temple stone paths. Walking quietly together beneath wooden umbrellas wrapped in tactile wool and silk.",
+    "cover": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1600&q=85",
+    "gallery": [
+      {
+        "src": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Quiet temple gardens in the autumn rain",
+        "aspectClass": "aspect-[4/5]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1600&q=85",
+        "caption": "Evening reflections in Gion alleyways",
+        "aspectClass": "aspect-[16/10]"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=85",
+        "caption": "Traditional wooden tea house ceremony",
+        "aspectClass": "aspect-[4/5]"
+      }
+    ]
+  }
+]

@@ -1,0 +1,368 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    number: '01',
+    title: 'Wedding Photography',
+    scope: 'Full-Day Storytelling · Analog Film & Digital Medium Format',
+    description:
+      'We believe the most poignant memories live in between the staged moments. Our photographic approach is observant, unhurried, and emotionally attuned. We capture the gentle light on your veil, the quiet tear from a parent, and the joyful chaos on the dance floor.',
+    inclusions: [
+      'Comprehensive full-day coverage (Preparation through Reception)',
+      'Curated roll film archives (Analog 35mm & 120 format)',
+      'Handcrafted linen-bound fine art monograph album',
+      'Private online gallery with full-resolution digital download',
+    ],
+  },
+  {
+    number: '02',
+    title: 'Cinematic Film',
+    scope: 'Documentary Storytelling · 4K Cinema Optics & Natural Audio',
+    description:
+      'Moving images that feel like an authentic independent film rather than a conventional wedding video. We weave together unscripted laughter, natural ambient soundscapes, handwritten vows, and evocative music to create an enduring heirloom.',
+    inclusions: [
+      '4–6 minute poetic cinematic highlight film',
+      'Complete documentary edit of vows, speeches, and first dance',
+      'Professional audio mastering and bespoke soundtrack scoring',
+      'Online 4K streaming delivery & archival physical keepsake',
+    ],
+  },
+];
+---
+
+<Layout title="About & Inquiries — JAIVO | Wedding Stories & Cinema">
+  <div class="py-10 md:py-20">
+    
+    <!-- 2-Column Responsive Layout (Bare Odds Vibe) -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 lg:gap-24 items-start">
+      
+      <!-- ==================== KOLOM KIRI (FULL-PORTRAIT GAYA CANDID) ==================== -->
+      <div class="md:col-span-5 md:sticky md:top-28 space-y-6">
+        
+        <!-- Candid Portrait Visual Frame -->
+        <div class="relative overflow-hidden bg-[#F3EFE6] aspect-[4/5] rounded-xs border border-[#EBE5DC] shadow-xs group">
+          <img
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=85"
+            alt="JAIVO Studio Candid Portrait"
+            class="w-full h-full object-cover object-center filter contrast-[1.03] brightness-[0.97] transition-all duration-1000 ease-out group-hover:scale-[1.02]"
+          />
+          <div class="absolute bottom-0 inset-x-0 bg-[#FDFBF7]/90 backdrop-blur-xs p-4 border-t border-[#EBE5DC]/80 flex items-center justify-between text-[10px] tracking-[0.22em] uppercase font-editorial-sans text-[#5A5450]">
+            <span>Visual Storytellers</span>
+            <span>Based in Indonesia · Worldwide</span>
+          </div>
+        </div>
+
+        <!-- Studio Note / Quote -->
+        <div class="p-6 bg-[#F7F3EB] border border-[#EBE5DC] rounded-xs space-y-3">
+          <span class="text-[9px] tracking-[0.25em] uppercase text-[#87807A] font-editorial-sans block">
+            Our Promise
+          </span>
+          <p class="font-editorial-serif text-lg text-[#2C2A29] leading-snug italic font-normal">
+            "To never ask you to perform. To give you the freedom to breathe, to feel, and to simply be present with those you love."
+          </p>
+        </div>
+
+      </div>
+
+      <!-- ==================== KOLOM KANAN (DESKRIPSI BIO, SERVICES & INQUIRY) ==================== -->
+      <div class="md:col-span-7 space-y-16 md:space-y-20">
+        
+        <!-- SECTION 1: BIO NARATIF & PERSONAL -->
+        <section class="space-y-8">
+          <div class="space-y-3">
+            <span class="text-[10px] tracking-[0.3em] uppercase text-[#87807A] font-editorial-sans block">
+              About JAIVO
+            </span>
+            <h1 class="font-editorial-serif text-3xl sm:text-4xl md:text-5xl font-normal text-[#2C2A29] leading-tight">
+              We look for the quiet, honest moments in between.
+            </h1>
+          </div>
+
+          <div class="space-y-5 text-sm sm:text-base text-[#5A5450] font-light leading-relaxed font-editorial-sans">
+            <p>
+              <strong class="font-medium text-[#2C2A29]">JAIVO</strong> lahir dari kecintaan mendalam pada kejujuran emosi manusia dan keabadian media visual. Kami percaya bahwa pernikahan bukan sekadar rangkaian acara seremonial yang perlu diarahkan secara kaku, melainkan ruang sakral yang penuh dengan tatapan hangat, tawa tanpa rencana, dan janji yang diucapkan dari lubuk hati terdalam.
+            </p>
+            <p>
+              Alih-alih memaksa pasangan berpose dalam keheningan yang canggung, kami memilih untuk melangkah mundur — menjadi saksi yang peka terhadap setiap getaran emosi. Kami memadukan estetika *editorial fine art* dengan kepekaan dokumenter *photojournalism*, memastikan setiap potret tetap terasa hidup dan hangat meski dilihat puluhan tahun mendatang.
+            </p>
+            <p>
+              Dalam setiap proyek, kami dengan bangga menghadirkan film analog (*35mm &amp; medium format*) bersama kamera digital berspesifikasi sinema. Tekstur *grain* alami dan gradasi warna organik dari film analog memberikan rasa nostalgia dan sentuhan jiwa yang tak tergantikan.
+            </p>
+          </div>
+
+          <!-- Studio Credo Points -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-[#EBE5DC]">
+            <div>
+              <span class="font-editorial-serif text-2xl text-[#2C2A29] block">160+</span>
+              <span class="text-[9px] tracking-[0.2em] uppercase text-[#87807A] font-editorial-sans">Stories Documented</span>
+            </div>
+            <div>
+              <span class="font-editorial-serif text-2xl text-[#2C2A29] block">35mm</span>
+              <span class="text-[9px] tracking-[0.2em] uppercase text-[#87807A] font-editorial-sans">Analog &amp; 120 Film</span>
+            </div>
+            <div>
+              <span class="font-editorial-serif text-2xl text-[#2C2A29] block">Global</span>
+              <span class="text-[9px] tracking-[0.2em] uppercase text-[#87807A] font-editorial-sans">Destination Ready</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: SERVICES (WEDDING PHOTOGRAPHY & CINEMATIC FILM) -->
+        <section id="services" class="space-y-8 pt-4">
+          <div class="pb-4 border-b border-[#EBE5DC] flex items-baseline justify-between">
+            <div>
+              <span class="text-[10px] tracking-[0.3em] uppercase text-[#87807A] font-editorial-sans block mb-1">
+                Disciplines
+              </span>
+              <h2 class="font-editorial-serif text-3xl sm:text-4xl text-[#2C2A29]">
+                Our Services
+              </h2>
+            </div>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-[#87807A] font-editorial-sans">
+              Photo &amp; Cinema
+            </span>
+          </div>
+
+          <div class="space-y-8">
+            {services.map((service) => (
+              <article class="p-8 bg-[#FDFBF7] border border-[#EBE5DC] rounded-xs space-y-6 hover:border-[#2C2A29]/30 transition-colors duration-300">
+                <div class="flex items-center justify-between border-b border-[#F3EFE6] pb-4">
+                  <span class="font-editorial-sans text-xs tracking-[0.25em] text-[#87807A]">
+                    № {service.number}
+                  </span>
+                  <span class="text-[10px] tracking-[0.2em] uppercase text-[#7A736E] font-editorial-sans">
+                    {service.scope}
+                  </span>
+                </div>
+
+                <div class="space-y-2">
+                  <h3 class="font-editorial-serif text-2xl text-[#2C2A29]">
+                    {service.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#5A5450] font-light leading-relaxed font-editorial-sans">
+                    {service.description}
+                  </p>
+                </div>
+
+                <div class="pt-4 border-t border-[#F3EFE6] space-y-2">
+                  <span class="text-[10px] tracking-[0.2em] uppercase text-[#87807A] block font-editorial-sans">
+                    Scope of Deliverables:
+                  </span>
+                  <ul class="space-y-1.5 text-xs text-[#5A5450] font-light font-editorial-sans">
+                    {service.inclusions.map((item) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="text-[#2C2A29] mt-0.5">―</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <!-- SECTION 3: INQUIRIES & CONTACT FORM -->
+        <section id="contact" class="space-y-8 pt-4">
+          <div class="pb-4 border-b border-[#EBE5DC] flex items-baseline justify-between">
+            <div>
+              <span class="text-[10px] tracking-[0.3em] uppercase text-[#87807A] font-editorial-sans block mb-1">
+                Begin the Conversation
+              </span>
+              <h2 class="font-editorial-serif text-3xl sm:text-4xl text-[#2C2A29]">
+                Inquiries &amp; Booking
+              </h2>
+            </div>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-[#A87954] font-editorial-sans flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#A87954] animate-pulse"></span>
+              2026 / 2027 Season
+            </span>
+          </div>
+
+          <!-- Quick Connect Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <a
+              href="https://wa.me/6281234567890?text=Halo%20JAIVO%2C%20kami%20ingin%20inquiry%20dokumentasi%20wedding%20%2F%20couple%20session."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="p-3.5 bg-[#F7F3EB] border border-[#EBE5DC] hover:border-[#2C2A29] transition-colors rounded-xs text-center block space-y-0.5"
+            >
+              <span class="text-[9px] tracking-[0.2em] uppercase text-[#87807A] font-editorial-sans block">WhatsApp</span>
+              <span class="text-xs text-[#2C2A29] font-medium font-editorial-sans block">+62 812-3456-7890</span>
+            </a>
+
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="p-3.5 bg-[#F7F3EB] border border-[#EBE5DC] hover:border-[#2C2A29] transition-colors rounded-xs text-center block space-y-0.5"
+            >
+              <span class="text-[9px] tracking-[0.2em] uppercase text-[#87807A] font-editorial-sans block">Instagram</span>
+              <span class="text-xs text-[#2C2A29] font-medium font-editorial-sans block">@jaivo.visuals</span>
+            </a>
+
+            <a
+              href="mailto:hello@jaivo.com"
+              class="p-3.5 bg-[#F7F3EB] border border-[#EBE5DC] hover:border-[#2C2A29] transition-colors rounded-xs text-center block space-y-0.5"
+            >
+              <span class="text-[9px] tracking-[0.2em] uppercase text-[#87807A] font-editorial-sans block">Email</span>
+              <span class="text-xs text-[#2C2A29] font-medium font-editorial-sans block">hello@jaivo.com</span>
+            </a>
+          </div>
+
+          <!-- Integrated Inquiry Form -->
+          <div class="p-8 md:p-10 bg-[#F7F3EB] border border-[#EBE5DC] rounded-xs space-y-6">
+            <div class="space-y-1">
+              <span class="text-[10px] tracking-[0.25em] uppercase text-[#87807A] font-editorial-sans block">
+                Story Brief
+              </span>
+              <h3 class="font-editorial-serif text-2xl text-[#2C2A29]">
+                Tell Us Your Story
+              </h3>
+            </div>
+
+            <form id="about-inquiry-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-1.5">
+                  <label for="name" class="block text-[10px] tracking-[0.2em] uppercase font-editorial-sans text-[#7A736E]">
+                    Your Names *
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="e.g. Kirana & Arya"
+                    class="w-full bg-[#FDFBF7] border border-[#DDD6CB] px-3.5 py-2.5 text-xs text-[#2C2A29] placeholder-[#A8A29E] focus:border-[#2C2A29] focus:outline-none transition-colors rounded-none"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="email" class="block text-[10px] tracking-[0.2em] uppercase font-editorial-sans text-[#7A736E]">
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="name@example.com"
+                    class="w-full bg-[#FDFBF7] border border-[#DDD6CB] px-3.5 py-2.5 text-xs text-[#2C2A29] placeholder-[#A8A29E] focus:border-[#2C2A29] focus:outline-none transition-colors rounded-none"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-1.5">
+                  <label for="date" class="block text-[10px] tracking-[0.2em] uppercase font-editorial-sans text-[#7A736E]">
+                    Event Date / Month *
+                  </label>
+                  <input
+                    type="text"
+                    id="date"
+                    name="date"
+                    required
+                    placeholder="e.g. October 2026"
+                    class="w-full bg-[#FDFBF7] border border-[#DDD6CB] px-3.5 py-2.5 text-xs text-[#2C2A29] placeholder-[#A8A29E] focus:border-[#2C2A29] focus:outline-none transition-colors rounded-none"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="service_type" class="block text-[10px] tracking-[0.2em] uppercase font-editorial-sans text-[#7A736E]">
+                    Services Desired
+                  </label>
+                  <select
+                    id="service_type"
+                    name="service_type"
+                    class="w-full bg-[#FDFBF7] border border-[#DDD6CB] px-3.5 py-2.5 text-xs text-[#2C2A29] focus:border-[#2C2A29] focus:outline-none transition-colors rounded-none cursor-pointer"
+                  >
+                    <option value="Wedding Photography & Cinematic Film">Wedding Photography &amp; Cinematic Film</option>
+                    <option value="Wedding Photography Only">Wedding Photography Only</option>
+                    <option value="Cinematic Film Only">Cinematic Film Only</option>
+                    <option value="Couple Session / Pre-Wedding">Couple Session / Pre-Wedding</option>
+                    <option value="Destination Elopement">Destination Elopement</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="location" class="block text-[10px] tracking-[0.2em] uppercase font-editorial-sans text-[#7A736E]">
+                  Event Location &amp; Venue
+                </label>
+                <input
+                  type="text"
+                  id="location"
+                  name="location"
+                  placeholder="e.g. Bali, Lake Como, Jakarta, or Yogyakarta"
+                  class="w-full bg-[#FDFBF7] border border-[#DDD6CB] px-3.5 py-2.5 text-xs text-[#2C2A29] placeholder-[#A8A29E] focus:border-[#2C2A29] focus:outline-none transition-colors rounded-none"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="message" class="block text-[10px] tracking-[0.2em] uppercase font-editorial-sans text-[#7A736E]">
+                  Your Story &amp; Vision *
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell us about how you met, your plans for the day, or what resonates with you in our work..."
+                  class="w-full bg-[#FDFBF7] border border-[#DDD6CB] px-3.5 py-2.5 text-xs text-[#2C2A29] placeholder-[#A8A29E] focus:border-[#2C2A29] focus:outline-none transition-colors resize-none rounded-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                id="submit-inquiry-btn"
+                class="w-full sm:w-auto px-8 py-3.5 bg-[#2C2A29] text-[#FDFBF7] text-xs tracking-[0.25em] uppercase font-editorial-sans hover:bg-black transition-colors duration-200 flex items-center justify-center gap-3 cursor-pointer"
+              >
+                <span>Send Story Inquiry</span>
+                <span>→</span>
+              </button>
+            </form>
+
+            <div
+              id="inquiry-success"
+              class="hidden p-6 bg-[#FDFBF7] border border-[#2C2A29] text-center space-y-2"
+            >
+              <span class="font-editorial-serif text-xl text-[#2C2A29] block">
+                Thank You for Trusting Us
+              </span>
+              <p class="text-xs text-[#7A736E] font-editorial-sans leading-relaxed">
+                We have received your story. Our team will review our calendar and reply within 24 hours with our full brochure and availability.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('about-inquiry-form') as HTMLFormElement | null;
+    const successBox = document.getElementById('inquiry-success');
+    const submitBtn = document.getElementById('submit-inquiry-btn');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (submitBtn) {
+          submitBtn.setAttribute('disabled', 'true');
+          submitBtn.textContent = 'Sending Story...';
+        }
+
+        setTimeout(() => {
+          form.reset();
+          form.classList.add('hidden');
+          if (successBox) {
+            successBox.classList.remove('hidden');
+          }
+        }, 500);
+      });
+    }
+  </script>
+</Layout>
